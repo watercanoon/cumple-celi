@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Feliz cumpleaños, Celi!</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#bfe6fb;--celeste:#6cc4ee;--hondo:#155a82;--nube:#f6fcff;--sol:#ffd66b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Quicksand,sans-serif;color:var(--hondo);background:linear-gradient(var(--cielo),var(--nube) 40%,var(--cielo));text-align:center;overflow-x:hidden}
+body.cerrado{overflow:hidden;height:100vh}
+h1,h2{font-family:'Dancing Script',cursive;line-height:1.15}
+h1{font-size:clamp(3rem,13vw,6rem)}
+h2{font-size:2.4rem;margin-bottom:20px}
+section{padding:64px 20px;max-width:760px;margin:auto;position:relative}
+button{font:700 1rem Quicksand,sans-serif;color:var(--hondo);cursor:pointer}
+.btn{background:#fff;border:2px solid var(--celeste);border-radius:40px;padding:12px 26px}
+/* Sobre */
+#intro{position:fixed;inset:0;z-index:20;background:var(--cielo);display:grid;place-content:center;gap:34px;justify-items:center;transition:opacity .8s .7s,visibility .8s .7s}
+#intro.abierto{opacity:0;visibility:hidden}
+.sobre{width:230px;height:150px;background:#fff;border-radius:10px;position:relative;box-shadow:0 18px 30px #155a8233;animation:flota 3s ease-in-out infinite;perspective:600px}
+.sobre::before{content:"";position:absolute;inset:0 0 auto;height:90px;background:var(--celeste);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.sobre::after{content:"🎂";position:absolute;left:50%;top:62px;translate:-50%;font-size:2.4rem}
+.abierto .sobre::before{transform:rotateX(180deg)}
+@keyframes flota{50%{transform:translateY(-14px)}}
+/* Hero */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.brillo{position:fixed;bottom:-30px;pointer-events:none;animation:sube linear infinite;opacity:.7;z-index:0}
+@keyframes sube{to{transform:translateY(-110vh) rotate(180deg)}}
+/* Pastel */
+.pastel{width:260px;margin:auto}
+.velas{display:flex;justify-content:center;gap:18px}
+.vela{width:34px;height:90px;border:0;background:none;position:relative}
+.vela::after{content:"";position:absolute;bottom:0;left:12px;width:10px;height:52px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 6px,var(--celeste) 6px 12px)}
+.vela i{position:absolute;bottom:55px;left:9px;width:16px;height:25px;border-radius:50% 50% 45% 45%;background:radial-gradient(#fff 20%,var(--sol) 50%,#ff9d3c);animation:llama .4s infinite alternate}
+@keyframes llama{to{transform:scale(1.12,.92) rotate(3deg)}}
+.vela.off i{display:none}
+.piso{height:70px;border-radius:18px 18px 6px 6px;background:linear-gradient(#fff 0 26%,var(--celeste) 26%)}
+.piso+.piso{width:118%;margin-left:-9%;background:linear-gradient(#fff 0 26%,#3d9fd0 26%)}
+#deseo{min-height:3em;margin-top:18px;font-size:1.2rem;font-weight:700}
+/* Carta */
+.carta{background:repeating-linear-gradient(#fffef8 0 31px,#cfeafa 31px 32px);border-radius:8px;padding:32px 22px;text-align:left;line-height:32px;white-space:pre-line;min-height:420px;box-shadow:0 14px 34px #155a8226}
+/* Polaroids */
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.polaroid{background:#fff;border:0;padding:8px 8px 12px;box-shadow:0 10px 22px #155a8233;transform:rotate(-4deg);transition:transform .3s}
+.polaroid:nth-child(even){transform:rotate(3deg)}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.05)}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--cielo)}
+.polaroid span{display:block;margin-top:8px;font:700 1.15rem 'Dancing Script',cursive}
+#lightbox{position:fixed;inset:0;z-index:30;background:#0b2f45ee;display:none;place-items:center;padding:20px}
+#lightbox.ver{display:grid}
+#lightbox img{max-width:100%;max-height:85svh;border:8px solid #fff}
+/* Contador */
+.contador{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.contador div{background:#fff;border-radius:16px;padding:14px 2px}
+.contador b{display:block;font-size:2rem}
+#musica{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;width:52px;height:52px;border-radius:50%;padding:0;display:none}
+@media(min-width:700px){.galeria{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body class="cerrado">
+
+<div id="intro">
+  <h2>Hay algo para ti, Celi</h2>
+  <div class="sobre"></div>
+  <button class="btn" id="abrir">Toca para abrir tu sorpresa</button>
+</div>
+
+<!-- 🎵 CANCIÓN: cambia el nombre del archivo aquí -->
+<audio id="audio" src="cancion.mp3" loop preload="auto"></audio>
+<button class="btn" id="musica" aria-label="Pausar o reanudar la música">⏸</button>
+
+<main>
+<section id="hero">
+  <h1>¡Feliz Cumpleaños, Celi!</h1>
+  <!-- ✏️ SUBTÍTULO -->
+  <p>Un pedacito de cielo celeste para celebrar tus 18.</p>
+  <p>Desliza hacia abajo ↓</p>
+</section>
+
+<section>
+  <h2>Pide un deseo</h2>
+  <p style="margin-bottom:16px">Toca cada velita para apagarla.</p>
+  <div class="pastel">
+    <div class="velas" id="velas"></div>
+    <div class="piso"></div><div class="piso"></div>
+  </div>
+  <p id="deseo" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>Una carta para ti</h2>
+  <div class="carta" id="carta"></div>
+</section>
+
+<section>
+  <h2>Momentos bonitos</h2>
+  <!-- 📸 FOTOS: cambia la ruta (data-foto) y la frase -->
+  <div class="galeria" id="galeria">
+    <button class="polaroid" data-foto="fotos/foto1.jpg">Esa sonrisa</button>
+    <button class="polaroid" data-foto="fotos/foto2.jpg">Un buen día</button>
+    <button class="polaroid" data-foto="fotos/foto3.jpg">Para recordar</button>
+    <button class="polaroid" data-foto="fotos/foto4.jpg">Tú, siendo tú</button>
+  </div>
+</section>
+
+<section>
+  <h2 id="tituloCuenta">Faltan para tus 18</h2>
+  <div class="contador" id="contador"></div>
+</section>
+</main>
+
+<div id="lightbox" role="dialog" aria-label="Foto ampliada"><img alt="Foto ampliada"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+// ✏️ CARTA: edita el texto a tu gusto
+const CARTA = `Holaaa Celi, feliz cumpleañosss :') ❤️
+
+Espero que hoy tengas un bonito día, que la pases muy bien y que puedas disfrutarlo junto a las personas que quieres. De corazón te deseo muchas cosas bonitas, que cada una de tus metas se vaya cumpliendo poco a poco y que nunca te falten motivos para sonreír, incluso en esos días en los que las cosas no salen como esperabas.
+
+También espero que este nuevo año de vida venga acompañado de muchas experiencias bonitas, aprendizajes y oportunidades para seguir creciendo como persona. Sé que tienes tus propias cosas, responsabilidades y metas por cumplir, así que espero que todo ese esfuerzo que haces vaya dando sus frutos y que puedas sentirte orgullosa de ti misma por todo lo que vas logrando.
+
+No quería dejar pasar este día sin saludarte y desearte lo mejor. A pesar de todo lo que hemos vivido y de las cosas que han pasado, hay un cariño y aprecio que no voy a negar, y sinceramente espero que te vaya bonito en todo lo que te propongas. Cuídate mucho, sigue siendo tú y nunca dejes de perseguir aquello que te hace feliz.
+
+Disfruta mucho tu día, come bastante tortita JAJAJA y espero que te engrían mucho. Feliz cumpleaños, Celi. Te deseo lo mejor de corazón. ❤️
+
+Josue (JP)`;
+
+const $ = id => document.getElementById(id);
+const fiesta = () => window.confetti && confetti({particleCount:140,spread:90,origin:{y:.65},colors:['#6cc4ee','#bfe6fb','#ffffff','#ffd66b']});
+const audio = $('audio'), musica = $('musica');
+
+$('abrir').onclick = () => {
+  $('intro').classList.add('abierto');
+  document.body.classList.remove('cerrado');
+  musica.style.display = 'block';
+  audio.play().catch(() => musica.textContent = '▶');
+  fiesta();
+};
+musica.onclick = () => audio.paused ? audio.play().catch(()=>{}) : audio.pause();
+audio.onplay = () => musica.textContent = '⏸';
+audio.onpause = () => musica.textContent = '▶';
+
+// Brillos flotantes
+for (let i = 0; i < 16; i++) {
+  const s = document.createElement('span');
+  s.className = 'brillo';
+  s.textContent = ['✨','⭐','☁️','🩵'][i % 4];
+  s.style.cssText = `left:${Math.random()*95}%;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;
+  document.body.appendChild(s);
+}
+
+// Velitas
+const TOTAL = 5;
+let apagadas = 0;
+for (let i = 0; i < TOTAL; i++) {
+  const v = document.createElement('button');
+  v.className = 'vela';
+  v.innerHTML = '<i></i>';
+  v.setAttribute('aria-label', 'Apagar velita ' + (i+1));
+  v.onclick = () => {
+    if (v.classList.contains('off')) return;
+    v.classList.add('off');
+    if (++apagadas === TOTAL) {
+      $('deseo').textContent = '¡Deseo enviado al cielo! Que se te cumpla, Celi 🩵';
+      fiesta();
+    }
+  };
+  $('velas').appendChild(v);
+}
+
+// Máquina de escribir (inicia al verse la carta)
+new IntersectionObserver(([e], obs) => {
+  if (!e.isIntersecting) return;
+  obs.disconnect();
+  const letras = Array.from(CARTA);
+  let n = 0;
+  const t = setInterval(() => {
+    $('carta').textContent = letras.slice(0, ++n).join('');
+    if (n >= letras.length) clearInterval(t);
+  }, 35);
+}, {threshold:.3}).observe($('carta'));
+
+// Galería y lightbox
+const caja = $('lightbox');
+document.querySelectorAll('.polaroid').forEach(p => {
+  const frase = p.textContent;
+  p.innerHTML = `<img src="${p.dataset.foto}" alt="${frase}"><span>${frase}</span>`;
+  p.onclick = () => { caja.querySelector('img').src = p.dataset.foto; caja.classList.add('ver'); };
+});
+caja.onclick = () => caja.classList.remove('ver');
+document.addEventListener('keydown', e => e.key === 'Escape' && caja.classList.remove('ver'));
+
+// Contador: 1 de enero de 2027, 00:00 (el mes 0 es enero)
+const META = new Date(2027, 0, 1);
+function contar() {
+  const ms = META - Date.now();
+  if (ms <= 0) {
+    $('tituloCuenta').textContent = '¡Ya tienes 18! 🎉';
+    $('contador').style.display = 'none';
+    return;
+  }
+  const s = Math.floor(ms/1000);
+  $('contador').innerHTML = [[s/86400,'días'],[s/3600%24,'horas'],[s/60%60,'min'],[s%60,'seg']]
+    .map(([v,t]) => `<div><b>${Math.floor(v)}</b>${t}</div>`).join('');
+}
+contar();
+setInterval(contar, 1000);
+</script>
+</body>
+</html>
